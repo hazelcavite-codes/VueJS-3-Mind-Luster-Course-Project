@@ -10,8 +10,17 @@
   <body>
     <h1>Hello, Vue :)</h1>
     <div id="app">
+      <a v-bind:href="url">Best Website Ever</a>
+      <br>
+      <a :href="url">Best Website Ever 2</a>
       <div v-if="showBooks">
-        <p>{{ title }} - {{ author }} - {{ age }}</p>
+        <ul>
+          <li v-for="book in books" :class="{ fav: book.isFav }">
+            <img :src="book.img" :alt="book.title">
+            <h3>{{ book.title }}</h3>
+            <p>{{ book.author }}</p>
+          </li>
+        </ul>
       </div>
 
       <button @click="toggleShowBooks">
@@ -19,13 +28,20 @@
         <span v-else>Show Books</span>
       </button>
 
-      <br>
+      <div @click="toggleShowBooks">
+        <span v-show="showBooks">Hide Books</span>
+      </div>
 
-      <div class="box" @mouseover="handleEvent($event, 5)">mouseover (enter)</div>
+      <br />
+
+      <div class="box" @mouseover="handleEvent($event, 5)">
+        mouseover (enter)
+      </div>
       <div class="box" @mouseleave="handleEvent">mouseleave</div>
       <div class="box" @dblclick="handleEvent">double click</div>
-      <div class="box" @mousemove="handleMouseMove">position - {{ y }} {{ y }}</div>
-
+      <div class="box" @mousemove="handleMouseMove">
+        position - {{ y }} {{ y }}
+      </div>
     </div>
     <script src="app.js"></script>
   </body>

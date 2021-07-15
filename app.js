@@ -3,9 +3,28 @@ const app = Vue.createApp({
     // template: '<h2>I am the template</h2>'
     data() {
         return {
+            url: 'https://cavitehazel.wordpress.com/',
             showBooks: true,
-            title: 'The Final Empire',
-            author: 'Brandon Sanderson',
+            books: [
+                {
+                    title: 'Name of the wind',
+                    author: 'Patrick Rothfuss',
+                    img: 'assets/stars-1.png',
+                    isFav: true
+                },
+                {
+                    title: 'The Final Empire',
+                    author: 'Brandon Sanderson',
+                    img: 'assets/stars-2.png',
+                    isFav: false
+                },
+                {
+                    title: 'The Way of the Kings',
+                    author: 'Brandon Sanderson',
+                    img: 'assets/stars-3.png',
+                    isFav: true
+                },
+            ],
             age: 45,
             x: 0,
             y: 0
