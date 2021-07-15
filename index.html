@@ -16,7 +16,7 @@
       <div v-if="showBooks">
         <ul>
           <li 
-            v-for="(book, ndx) in books" 
+            v-for="(book, ndx) in filteredBooks" 
             :class="{ fav: book.isFav }"
             @click="toggleFavBook(ndx, book.isFav)"
           >
