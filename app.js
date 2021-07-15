@@ -7,18 +7,21 @@ const app = Vue.createApp({
             showBooks: true,
             books: [
                 {
+                    id: 1,
                     title: 'Name of the wind',
                     author: 'Patrick Rothfuss',
                     img: 'assets/stars-1.png',
                     isFav: true
                 },
                 {
+                    id: 2,
                     title: 'The Final Empire',
                     author: 'Brandon Sanderson',
                     img: 'assets/stars-2.png',
                     isFav: false
                 },
                 {
+                    id: 3,
                     title: 'The Way of the Kings',
                     author: 'Brandon Sanderson',
                     img: 'assets/stars-3.png',
@@ -34,6 +37,9 @@ const app = Vue.createApp({
         toggleShowBooks() {
             this.showBooks = !this.showBooks
         },
+        toggleFavBook(ndx, isfav) {
+            this.books[ndx].isFav = !isfav
+        },
         handleEvent(e, data) {
             if (data) {
                 console.log(data)
@@ -42,7 +48,7 @@ const app = Vue.createApp({
         handleMouseMove(e) {
             this.x = e.offsetX
             this.y = e.offsetY
-        }
+        },
     }
 })
 

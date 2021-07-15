@@ -15,7 +15,11 @@
       <a :href="url">Best Website Ever 2</a>
       <div v-if="showBooks">
         <ul>
-          <li v-for="book in books" :class="{ fav: book.isFav }">
+          <li 
+            v-for="(book, ndx) in books" 
+            :class="{ fav: book.isFav }"
+            @click="toggleFavBook(ndx, book.isFav)"
+          >
             <img :src="book.img" :alt="book.title">
             <h3>{{ book.title }}</h3>
             <p>{{ book.author }}</p>
