@@ -5,13 +5,16 @@
       <div class="actions">
         <slot name="links"></slot>
       </div>
+      <div class="names">
+        <slot name="family"></slot>
+      </div>
     </div>
   </div>
 </template>
 
 <script>
 export default {
-  props: ["theme"],
+  props: ["theme", "modalType"],
   methods: {
     closeModal() {
       this.$emit('close')
