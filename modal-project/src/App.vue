@@ -1,7 +1,10 @@
 <template>
   <h1>{{ title }}</h1>
   <div v-if="showModal">
-    <Modal :header="header" :text="text" :theme="theme" @close="toggleModal"/>
+    <Modal :theme="theme" @close="toggleModal">
+      <h1>HazelChuuu Giveaway!</h1>
+      <p>Grab your hazelnut swag for half price!</p>
+    </Modal>
   </div>
   <br>
   <button @click.alt="toggleModal">Open Modal (Alt)</button>
