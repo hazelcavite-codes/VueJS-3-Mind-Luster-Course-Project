@@ -2,6 +2,10 @@
   <h1>{{ title }}</h1>
   <div v-if="showModal">
     <Modal :theme="theme" @close="toggleModal">
+      <template v-slot:links>
+        <a href="#">Sign Up</a>
+        <a href="#">More Info</a>
+      </template>
       <h1>HazelChuuu Giveaway!</h1>
       <p>Grab your hazelnut swag for half price!</p>
     </Modal>
