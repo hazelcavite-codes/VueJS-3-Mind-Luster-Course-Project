@@ -1,12 +1,14 @@
 <template>
-  <h1>
-    {{ title }}
-    <Modal />
-  </h1>
+  <h1>{{ title }}</h1>
+  <div v-if="showModal">
+    <Modal :header="header" :text="text" :theme="theme" @close="toggleModal"/>
+  </div>
+  <br>
+  <button @click.alt="toggleModal">Open Modal (Alt)</button>
 </template>
 
 <script>
-import Modal from './components/Modal.vue'
+import Modal from "./components/Modal.vue";
 
 export default {
   name: "App",
@@ -14,6 +16,10 @@ export default {
   data() {
     return {
       title: "My first Vue App",
+      header: "Sign up for the giveaway!",
+      text: "Grab your hazelnut swag for half price!",
+      theme: "sale",
+      showModal: false,
     };
   },
   methods: {
@@ -21,6 +27,9 @@ export default {
       console.log(this.$refs.name);
       this.$refs.name.classList.add("active");
       this.$refs.name.focus();
+    },
+    toggleModal() {
+      this.showModal = !this.showModal;
     },
   },
 };
