@@ -1,6 +1,6 @@
 <template>
   <h1>{{ title }}</h1>
-  <div v-if="showModal">
+  <teleport to=".modals" v-if="showModal">
     <Modal :theme="theme" @close="toggleModal">
       <template v-slot:links>
         <a href="#">Sign Up</a>
@@ -10,8 +10,8 @@
       <h1>HazelChuuu Giveaway!</h1>
       <p>Grab your hazelnut swag for half price!</p>
     </Modal>
-  </div>
-  <div v-if="showModalTwo">
+  </teleport>
+  <teleport to=".modals" v-if="showModalTwo">
     <Modal @close="toggleModalTwo">
       <template v-slot:family>
         <h1>Cavite Fam</h1>
@@ -24,7 +24,7 @@
         <p>{{ name }}</p>
       </div>
     </Modal>
-  </div>
+  </teleport>
   <br />
   <button @click.alt="toggleModal">Open Modal (Alt)</button>
 </template>
@@ -79,7 +79,7 @@ export default {
 </script>
 
 <style>
-#app {
+#app, .modals {
   font-family: Avenir, Helvetica, Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
