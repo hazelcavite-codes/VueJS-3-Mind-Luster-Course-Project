@@ -11,7 +11,7 @@ export default {
     return {
       showBlock: false,
       timer: null,
-      reationTime: 0,
+      reactionTime: 0,
     };
   },
   mounted() {
