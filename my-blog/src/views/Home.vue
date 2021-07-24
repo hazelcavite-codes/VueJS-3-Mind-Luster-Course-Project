@@ -1,43 +1,24 @@
 <template>
   <div class="home">
-    Home
-    <input type="text" v-model="search" />
-    <div v-for="name in matchingNames" :key="name">
-      {{ name }}
-    </div>
-    <button @click="handleClick">Stop Watching</button>
+    <h1>Home</h1>
+    <PostList :posts="posts" />
   </div>
 </template>
 
 <script>
-import { computed, ref, watch, watchEffect } from "vue";
+import PostList from "../components/PostList.vue";
+import { ref } from "vue";
 
 export default {
   name: "Home",
+  components: { PostList },
   setup() {
-    const search = ref("");
-    const names = ref(["Hazel", "Ariane", "Clizen", "Mark"]);
+    const posts = ref([
+      { title: "Welcome to the Blog", body: "Lorem ipsum", id: 1 },
+      { title: "Top 5 CSS Tips", body: "Lorem ipsum", id: 2 },
+    ]);
 
-    const stopWatch = watch(search, () => {
-      console.log("watch function ran");
-    });
-
-    const stopEffect = watchEffect(() => {
-      console.log("watchEffect function ran", search.value);
-    });
-
-    const matchingNames = computed(() => {
-      return names.value.filter((name) => {
-        name.includes(search.value);
-      });
-    });
-
-    const handleClick = () => {
-      stopWatch();
-      stopEffect();
-    };
-
-    return { names, search, matchingNames };
+    return { posts };
   },
 };
 </script>
