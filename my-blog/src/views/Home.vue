@@ -1,31 +1,38 @@
 <template>
   <div class="home">
     Home
-    <p ref="p">My name is {{ name }}. {{ age }} years old.</p>
-    <button @click="handleClick">Click Me</button>
-    <button @click="age++">Add Age</button>
-    <input type="text" v-model="name">
+    <h2>Refs</h2>
+    <p>{{ dataOne.name }} - {{ dataOne.age }}</p>
+    <button @click="updateDataOne">Update Age</button>
+    <h2>Reactive</h2>
+    <p>{{ dataTwo.name }} - {{ dataTwo.age }}</p>
+    <button @click="updateDataTwo">Update Age</button>
   </div>
 </template>
 
 <script>
-import { ref } from "vue";
+import { ref, reactive } from "vue";
 export default {
   name: "Home",
   setup() {
-    // const p = ref(null);
+    const dataOne = ref({
+      name: "Hazel",
+      age: 22,
+    });
+    const dataTwo = reactive({
+      name: "Ariane",
+      age: 19,
+    });
 
-    console.log("setup");
-
-    let name = ref("Hazel");
-    let age = ref(22);
-
-    const handleClick = () => {
-      name.value = "Lea";
-      age.value = 23;
+    const updateDataOne = () => {
+      dataOne.value.age = 23;
     };
 
-    return { name, age, handleClick, p };
+    const updateDataTwo = () => {
+      dataTwo.age = 20;
+    };
+
+    return { dataOne, updateDataOne, dataTwo, updateDataTwo };
   },
 };
 </script>
